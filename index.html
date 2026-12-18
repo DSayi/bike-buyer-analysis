@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bike Buyer Analysis: an Excel dashboard exploring customer demographics and bike purchasing behaviour.">
+  <title>Bike Buyer Analysis | Divine Sayi</title>
+
+  <style>
+    :root {
+      --navy: #0B1F3A;
+      --teal: #17A2B8;
+      --light: #EAF1F5;
+      --white: #ffffff;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f8fb;
+      color: var(--navy);
+      line-height: 1.7;
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0B1F3A, #164d65);
+      color: white;
+      padding: 85px 8%;
+      text-align: center;
+    }
+
+    .hero .tag {
+      color: #8be3ed;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      margin: 18px 0;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: auto;
+      color: #dce8f0;
+      font-size: 17px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--teal);
+      color: white;
+      text-decoration: none;
+      padding: 13px 23px;
+      border-radius: 6px;
+      margin: 25px 8px 0;
+      font-weight: bold;
+    }
+
+    .button.secondary {
+      background: transparent;
+      border: 1px solid white;
+    }
+
+    section {
+      padding: 65px 8%;
+    }
+
+    .section-title {
+      font-size: 29px;
+      margin-bottom: 12px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 760px;
+      margin-bottom: 30px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: -35px;
+      position: relative;
+    }
+
+    .kpi {
+      background: white;
+      padding: 25px 15px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(11,31,58,0.07);
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 30px;
+      color: var(--teal);
+    }
+
+    .kpi span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .dashboard {
+      background: white;
+    }
+
+    .dashboard img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 8px 30px rgba(11,31,58,0.12);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 24px;
+      border: 1px solid #e1eaf0;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: var(--teal);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .tools {
+      background: var(--light);
+    }
+
+    .tool-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tool {
+      background: white;
+      padding: 10px 17px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .note {
+      background: #fff;
+      border-left: 4px solid var(--teal);
+      padding: 20px;
+      margin-top: 25px;
+      color: var(--muted);
+    }
+
+    footer {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 30px 8%;
+    }
+
+    footer a {
+      color: #8be3ed;
+      text-decoration: none;
+    }
+
+    @media (max-width: 800px) {
+      .kpis {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        justify-content: center;
+      }
+
+      header a {
+        margin: 0 7px;
+      }
+
+      section {
+        padding: 45px 6%;
+      }
+
+      .hero {
+        padding: 65px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <strong>DIVINE SAYI | DATA ANALYTICS</strong>
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#findings">Findings</a>
+    <a href="#tools">Tools</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="tag">Excel Business Intelligence Project</div>
+  <h1>Bike Buyer Analysis</h1>
+  <p>
+    Exploring customer demographics, segmentation and bike purchasing
+    behaviour through data cleaning, analysis and interactive Excel
+    visualisation.
+  </p>
+  <a class="button"
+     href="Excel%20Project%202026/02_Excel_Workbook/Bike_Buyer_Analysis_Final.xlsx">
+    Download Excel Workbook
+  </a>
+  <a class="button secondary"
+     href="https://github.com/DSayi/bike-buyer-analysis">
+    View GitHub Repository
+  </a>
+</div>
+
+<section>
+  <div class="kpis">
+    <div class="kpi">
+      <strong>1,000</strong>
+      <span>Total Customers</span>
+    </div>
+    <div class="kpi">
+      <strong>481</strong>
+      <span>Bike Buyers</span>
+    </div>
+    <div class="kpi">
+      <strong>519</strong>
+      <span>Non-buyers</span>
+    </div>
+    <div class="kpi">
+      <strong>48.1%</strong>
+      <span>Purchase Rate</span>
+    </div>
+  </div>
+</section>
+
+<section id="overview">
+  <h2 class="section-title">Project Overview</h2>
+  <p class="section-intro">
+    This project analyses a customer dataset to explore patterns
+    associated with bike purchasing behaviour. The analysis uses
+    Microsoft Excel to prepare customer data, develop calculated
+    fields, summarise performance indicators and create an interactive
+    dashboard.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Business Objective</h3>
+      <p>
+        Examine how customer characteristics relate to bike purchasing
+        and identify patterns that may support customer segmentation.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Data Preparation</h3>
+      <p>
+        Remove duplicate records, validate customer identifiers,
+        prepare analytical fields and organise the dataset for analysis.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Dashboard Development</h3>
+      <p>
+        Build KPI summaries, PivotTables, PivotCharts and interactive
+        slicers to explore customer purchasing patterns.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="dashboard" class="dashboard">
+  <h2 class="section-title">Dashboard Preview</h2>
+  <p class="section-intro">
+    The Excel dashboard presents customer purchase patterns across
+    age, income, commute distance, occupation, region and gender.
+  </p>
+
+  <img
+    src="Excel%20Project%202026/03_Screenshot/Bike%20Analysis.png"
+    alt="Bike Buyer Analysis Excel dashboard">
+
+  <p class="section-intro" style="margin-top:20px">
+    The dashboard includes interactive slicers for Gender, Region
+    and Marital Status.
+  </p>
+</section>
+
+<section id="findings">
+  <h2 class="section-title">Selected Analytical Findings</h2>
+  <p class="section-intro">
+    The descriptive analysis identified differences in observed
+    purchase rates across customer segments.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Age</h3>
+      <p>
+        Customers aged 25–39 recorded a 55.7% purchase rate,
+        compared with 31.2% among customers aged 55 and above.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Commute Distance</h3>
+      <p>
+        The 2–5 mile commute group recorded the highest observed
+        purchase rate at 58.6%, while the 10+ mile group recorded
+        29.7%.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Region</h3>
+      <p>
+        Pacific recorded a 58.9% purchase rate, followed by Europe
+        at 49.3% and North America at 43.3%.
+      </p>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>Interpretation:</strong> These are descriptive associations
+    within the supplied dataset. They do not establish causation or
+    guarantee future purchasing behaviour.
+  </div>
+</section>
+
+<section id="tools" class="tools">
+  <h2 class="section-title">Tools & Methodology</h2>
+  <p class="section-intro">
+    Technologies and techniques used to prepare, analyse and
+    visualise the customer data.
+  </p>
+
+  <div class="tool-list">
+    <span class="tool">Microsoft Excel</span>
+    <span class="tool">Data Cleaning</span>
+    <span class="tool">Excel Formulas</span>
+    <span class="tool">PivotTables</span>
+    <span class="tool">PivotCharts</span>
+    <span class="tool">Interactive Slicers</span>
+    <span class="tool">Data Visualisation</span>
+  </div>
+
+  <div class="note">
+    <strong>Data limitations:</strong> The original dataset's provenance,
+    income currency and reporting period are unspecified. The analysis
+    does not include transaction dates, product categories or bike
+    prices. Findings should therefore be interpreted as descriptive
+    rather than causal.
+  </div>
+</section>
+
+<footer>
+  <p><strong>Divine Sayi</strong> | Data Analytics Portfolio</p>
+  <p>
+    <a href="https://github.com/DSayi">GitHub Profile</a>
+  </p>
+  <p style="margin-top:10px;font-size:13px;color:#cbd5e1">
+    Bike Buyer Analysis | Excel Dashboard Project
+  </p>
+</footer>
+
+</body>
+</html>
